@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marcelo Soto · Data, AI & Artificial Life</title>
+<meta name="description" content="Marcelo Soto: data and AI engineer and founder of Persevo.ai, iAgro and Stellar AI Lab. Research on persistent artificial life.">
+<link rel="canonical" href="https://marcelomsoto.me/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marcelomsoto.me/">
+<meta property="og:title" content="Marcelo Soto · Data, AI & Artificial Life">
+<meta property="og:description" content="Marcelo Soto: data and AI engineer and founder of Persevo.ai, iAgro and Stellar AI Lab. Research on persistent artificial life.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f45ff'/%3E%3Ctext x='32' y='44' font-family='Arial Black,sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='white'%3EMS%3C/text%3E%3C/svg%3E">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an app shell; sidebar of views, one view at a time, command palette, status bar like an IDE */
+:root{
+  --bg:#f4f5f7; --fg:#0e1116; --muted:#5a616e; --line:#dfe2e8; --card:#ffffff; --side:#eceef2; --accent:#2f45ff; --onaccent:#ffffff;
+  --persevo:#0f8a78; --iagro:#6a8f1f; --stellar:#5a3fd1; --code:#0e1116; --codefg:#d7dbe4; --kw:#8592ff; --str:#7fd4a8;
+  --display:"Archivo","Arial Black",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b0d11;--fg:#eef0f4;--muted:#9097a4;--line:#22262e;--card:#12151b;--side:#0f1216;--accent:#8592ff;--onaccent:#0b0d11;--persevo:#4fd1bb;--iagro:#a8cf55;--stellar:#a593ff;--code:#07080b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0d11;--fg:#eef0f4;--muted:#9097a4;--line:#22262e;--card:#12151b;--side:#0f1216;--accent:#8592ff;--onaccent:#0b0d11;--persevo:#4fd1bb;--iagro:#a8cf55;--stellar:#a593ff;--code:#07080b;color-scheme:dark}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:100%}
+.side{grid-row:1;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px;padding:20px 14px 16px max(14px,env(safe-area-inset-left,0px));overflow-y:auto}
+.mark{font:800 17px/1.1 var(--display);font-stretch:112%;letter-spacing:-.01em;padding:0 8px}
+.mark small{display:block;font:500 11px var(--mono);color:var(--muted);letter-spacing:0;margin-top:4px;font-stretch:100%}
+.nav{display:grid;gap:2px}
+.nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500;font-size:15px}
+.nav a kbd{font:11px var(--mono);color:var(--muted);opacity:.7}
+.nav a:hover{background:var(--card);color:var(--fg)}
+.nav a[aria-current="page"]{background:var(--card);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+.nav a.q{color:var(--accent)}
+.side .grow{flex:1}
+.cmdbtn{display:flex;justify-content:space-between;align-items:center;width:100%;font:500 13px var(--body);color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+.cmdbtn kbd{font:11px var(--mono)}
+.langs{display:flex;gap:4px;font:500 12px var(--mono)}
+.langs button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:5px 9px;border-radius:999px;cursor:pointer;flex:1}
+.langs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+main{grid-row:1;overflow-y:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{max-width:1000px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 64px;animation:in .35s ease}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.status{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;font:12px var(--mono);color:var(--muted);background:var(--side);border-top:1px solid var(--line);padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px))}
+.status .live{color:var(--persevo);display:inline-flex;align-items:center;gap:6px}
+.status .live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:beat 2.4s ease-in-out infinite}
+.status .sp{flex:1}
+@keyframes beat{50%{opacity:.3}}
+.kicker{font:500 13px var(--mono);color:var(--muted)}.kicker b{color:var(--accent);font-weight:500}
+h1{font:800 clamp(40px,7.5vw,96px)/.95 var(--display);font-stretch:118%;letter-spacing:-.035em;margin:16px 0 0;text-wrap:balance;max-width:14ch}
+h2{font:800 clamp(30px,4.5vw,48px)/1.02 var(--display);font-stretch:114%;letter-spacing:-.025em;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--muted);font-size:18px;max-width:58ch;margin:0 0 32px}
+.intro{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:56ch;margin:24px 0 0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{font:600 15px var(--body);padding:11px 18px;border-radius:10px;text-decoration:none;border:1px solid var(--fg);color:var(--fg);background:none;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin-block:40px}
+.stat{padding:20px 20px 20px 0;display:grid;gap:2px}.stat+.stat{padding-left:20px;border-left:1px solid var(--line)}
+.stat .n{font:800 clamp(28px,4vw,44px)/1 var(--display);font-stretch:110%;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--c)}
+.logo{width:48px;height:48px;border-radius:12px;background:var(--c);color:var(--card);display:grid;place-items:center;font:800 20px var(--display)}
+.card h3{font:800 24px/1.1 var(--display);font-stretch:108%;margin:0}
+.card .r{font:500 12px var(--mono);color:var(--c)}
+.card p{margin:0;color:var(--muted);flex:1}
+.card .u{font:500 13px var(--mono);border-top:1px solid var(--line);padding-top:12px}
+.card.big{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px 26px}
+.pill{font:500 13px var(--mono);color:var(--c);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:2px solid var(--line);max-width:680px}
+.tl li{position:relative;padding:0 0 26px 24px;display:grid;gap:2px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl li:last-child::before{background:var(--persevo);border-color:var(--persevo)}
+.tl .y{font:500 12px var(--mono);color:var(--muted)}
+.tl b{font-size:18px}
+.about-body{font-size:18px;max-width:62ch;margin:0 0 36px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:8px;max-width:760px}
+.paper .s{font:500 12px var(--mono);color:var(--accent)}
+.paper h3{font:600 22px/1.35 var(--body);margin:0;text-wrap:balance}
+.paper p{margin:0;color:var(--muted)}
+.contact-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.addr{font:500 14px var(--mono);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;user-select:all;overflow-wrap:anywhere}
+/* query console */
+.console{background:var(--code);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.console .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #1d2129;font:12px var(--mono);color:#8a90a0}
+.console textarea{display:block;width:100%;min-height:96px;resize:vertical;background:transparent;border:0;color:var(--codefg);font:14px/1.6 var(--mono);padding:14px 16px;outline:none}
+.console .run{font:600 13px var(--body);background:var(--accent);color:var(--onaccent);border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.ex button{font:12px var(--mono);background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer;text-align:left}
+.ex button:hover{border-color:var(--accent)}
+.result{margin-top:16px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.result table{border-collapse:collapse;width:100%;font:13px var(--mono);font-variant-numeric:tabular-nums}
+.result th,.result td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.result th{color:var(--muted);font-weight:500;background:var(--side)}
+.result tr:last-child td{border-bottom:0}
+.result a{color:var(--accent)}
+.meta{font:12px var(--mono);color:var(--muted);margin-top:8px}
+.err{color:#c2412d;font:13px var(--mono);padding:14px}
+.tables{font:12px var(--mono);color:var(--muted);margin-top:20px;display:grid;gap:4px}
+.tables code{color:var(--fg)}
+/* palette */
+.scrim{position:fixed;inset:0;background:rgba(5,7,10,.45);z-index:50;display:flex;justify-content:center;align-items:flex-start;padding:max(12vh,calc(env(safe-area-inset-top,0px) + 16px)) 16px 16px}
+.pal{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--fg);font:16px var(--body);padding:16px 18px;outline:none}
+.pal ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow-y:auto}
+.pal li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+.pal li small{font:11px var(--mono);color:var(--muted)}
+.pal li[aria-selected="true"]{background:var(--side);box-shadow:inset 3px 0 0 var(--accent)}
+.toast{position:fixed;left:50%;bottom:calc(48px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);font:500 13px var(--body);padding:8px 14px;border-radius:999px;z-index:60}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .side{grid-row:1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:12px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+  .side{min-width:0}.nav{min-width:0}.side .grow,.nav a kbd,.cmdbtn kbd,.cmdbtn [data-i]{display:none}
+  .mark{flex:1;padding:0}.mark small{display:none}
+  .nav{order:3;width:100%;display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}
+  .nav a{white-space:nowrap;padding:6px 10px;font-size:14px}
+  .cmdbtn{width:auto}.langs button{flex:none;padding:4px 7px}
+  main{grid-row:2}
+  .cards{grid-template-columns:1fr}.card.big{grid-template-columns:auto minmax(0,1fr)}.card.big .pill{grid-column:1/-1}
+}
+@media (max-width:520px){.stats{grid-template-columns:1fr}.stat+.stat{padding-left:0;border-left:0;border-top:1px solid var(--line)}.card.big{grid-template-columns:1fr}.status .hint{display:none}}
+@media (prefers-reduced-motion:reduce){.view,.status .live::before{animation:none}.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="mark">MARCELO SOTO<small>v1.0 · data · ai · alife</small></div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#home" data-v="home"><span data-i="nav.home">Home</span><kbd>1</kbd></a>
+    <a href="#about" data-v="about"><span data-i="nav.about">About</span><kbd>2</kbd></a>
+    <a href="#projects" data-v="projects"><span data-i="nav.projects">Projects</span><kbd>3</kbd></a>
+    <a href="#papers" data-v="papers"><span data-i="nav.papers">Papers</span><kbd>4</kbd></a>
+    <a href="#contact" data-v="contact"><span data-i="nav.contact">Contact</span><kbd>5</kbd></a>
+    <a href="#query" data-v="query" class="q"><span>&gt;_ <span data-i="nav.query">Query me</span></span><kbd>6</kbd></a>
+  </nav>
+  <div class="grow"></div>
+  <button class="cmdbtn" id="openpal" type="button"><span>⌘K <span data-i="hint">Ctrl K</span></span><kbd>Ctrl K</kbd></button>
+  <div class="langs" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="es">ES</button><button data-lang="pt">PT</button><button data-lang="ru">RU</button></div>
+</aside>
+<main id="main">
+<section class="view" id="v-home">
+  <div class="kicker"><b>●</b> <span data-i="role"></span></div>
+  <h1 data-i="thesis"></h1>
+  <p class="intro" data-i="intro"></p>
+  <div class="ctas"><a class="btn primary" href="#projects" data-i="cta.projects"></a><a class="btn" href="#query">&gt;_ <span data-i="nav.query"></span></a></div>
+  <div class="stats">
+    <div class="stat"><span class="n">15+</span><span class="l" data-i="s.years"></span></div>
+    <div class="stat"><span class="n">3</span><span class="l" data-i="s.ventures"></span></div>
+    <div class="stat"><span class="n">24/7</span><span class="l" data-i="s.alive"></span></div>
+  </div>
+  <div class="cards" data-cards></div>
+</section>
+<section class="view" id="v-about" hidden>
+  <h2 data-i="about.title"></h2>
+  <p class="about-body" data-i="about.body"></p>
+  <ol class="tl">
+    <li><span class="y" data-i="y1"></span><b data-i="t1"></b></li>
+    <li><span class="y">2018–2021</span><b data-i="t2"></b></li>
+    <li><span class="y" data-i="y3"></span><b data-i="t3"></b></li>
+    <li><span class="y" data-i="y4"></span><b data-i="t4"></b></li>
+    <li><span class="y">18.10.2026</span><b data-i="t5"></b><span class="y"><span data-i="alive"></span> <span class="alive-n"></span> <span data-i="days"></span></span></li>
+  </ol>
+</section>
+<section class="view" id="v-projects" hidden>
+  <h2 data-i="nav.projects"></h2><p class="sub" data-i="proj.sub"></p>
+  <div class="cards" data-cards></div>
+</section>
+<section class="view" id="v-papers" hidden>
+  <h2 data-i="nav.papers"></h2><p class="sub" data-i="pap.sub"></p>
+  <article class="paper"><span class="s" data-i="paper1.status"></span><h3 data-i="paper1.title"></h3><p data-i="paper1.abs"></p><p style="font:12px var(--mono)"><span data-i="wt"></span> · PDF / arXiv: <span data-i="soon"></span></p></article>
+</section>
+<section class="view" id="v-contact" hidden>
+  <h2 data-i="nav.contact"></h2><p class="sub" data-i="con.sub"></p>
+  <p style="max-width:58ch;margin:0 0 20px" data-i="contact.body"></p>
+  <div class="contact-row"><a class="btn primary" href="https://www.linkedin.com/in/marcelomsoto/" target="_blank" rel="noopener">LinkedIn ↗</a><span class="addr">linkedin.com/in/marcelomsoto</span></div>
+</section>
+<section class="view" id="v-query" hidden>
+  <h2 data-i="q.title"></h2><p class="sub" data-i="q.sub"></p>
+  <div class="console">
+    <div class="bar"><span>marcelo.db · read-only</span><button class="run" id="run" type="button"><span data-i="q.run">Run</span> ⏎</button></div>
+    <label for="sql" style="position:absolute;left:-9999px">SQL</label>
+    <textarea id="sql" spellcheck="false" autocomplete="off">SELECT name, role, domain FROM ventures ORDER BY name</textarea>
+  </div>
+  <div class="ex" id="ex" aria-label="Examples"></div>
+  <div id="out"></div>
+  <div class="tables"><span data-i="q.tables"></span><div id="tables"></div></div>
+</section>
+</main>
+<footer class="status">
+  <span class="live">Adán · <span data-i="status.live"></span></span>
+  <span><span data-i="uptime"></span> <span class="alive-n"></span>d</span>
+  <span class="sp"></span>
+  <span class="hint" data-i="hint"></span>
+  <span id="langst">EN</span>
+</footer>
+</div>
+<div class="scrim" id="scrim" hidden><div class="pal" role="dialog" aria-modal="true" aria-label="Commands"><input id="palin" autocomplete="off"><ul id="pallist" role="listbox"></ul></div></div>
+<div class="toast" id="toast" hidden></div>
+<script>
+const I18N = {
+en:{"nav.home":"Home","nav.about":"About","nav.projects":"Projects","nav.papers":"Papers","nav.contact":"Contact",
+"role":"Data & AI engineer · Founder","thesis":"LLMs think. The organism remembers.",
+"intro":"I have spent more than 15 years building data platforms, from database administrator to Head of Data Platform at Rappi. Today I build companies where data, AI and artificial life meet.",
+"about.body":"I started as a DBA in Argentina and went on to lead data platforms at Rappi, Habi and Tul. Now I research a question that came out of that work: can a piece of software keep living, remembering and evolving while the AI models inside it change?",
+"p.persevo":"Persistent Evolutionary Artificial Life. A software organism that lives continuously. Its first individual, Adán, has been alive 24/7 since October 2026.",
+"p.iagro":"Data and AI for agriculture: turning field and farm data into decisions.",
+"p.stellar":"A data and AI lab and consultancy for companies building on their data.",
+"r.founder":"Founder","r.owner":"Founder and sole owner","visit":"Visit site",
+"paper1.title":"Identity survives a model swap: continuity in a persistent artificial organism",
+"paper1.status":"In preparation · target ALIFE 2027","paper1.abs":"Can an artificial organism remain the same individual when the language model it thinks with is replaced? We describe a blind test on Adán, a continuously living organism.",
+"wt":"Working title","soon":"Coming soon",
+"contact.body":"The best way to reach me is LinkedIn. I am open to research collaborations, talks and conversations about data and artificial life.",
+"alive":"Adán has been alive for","days":"days",
+"s.years":"years in data","s.ventures":"ventures","s.alive":"organism alive",
+"cta.projects":"See projects","cta.papers":"Read papers",
+"t1":"DBA and data engineering","t2":"Head of Data Platform, Rappi","t3":"Data leadership at Habi and Tul","t4":"Founded iAgro and Stellar AI Lab","t5":"Adán is born",
+"y1":"Early","y3":"Later","y4":"Now",
+"news":"News","n1":"Adán completes its first month of continuous life.","n2":"Preparing the first Persevo paper for ALIFE 2027 in Prague.",
+"mock":"Mockup"},
+es:{"nav.home":"Inicio","nav.about":"Sobre mí","nav.projects":"Proyectos","nav.papers":"Papers","nav.contact":"Contacto",
+"role":"Ingeniero de datos e IA · Founder","thesis":"Los LLM piensan. El organismo recuerda.",
+"intro":"Llevo más de 15 años construyendo plataformas de datos, de administrador de bases de datos a Head of Data Platform en Rappi. Hoy construyo empresas donde se cruzan los datos, la IA y la vida artificial.",
+"about.body":"Empecé como DBA en Argentina y llegué a liderar plataformas de datos en Rappi, Habi y Tul. Hoy investigo una pregunta que salió de ese trabajo: ¿puede un software seguir viviendo, recordando y evolucionando mientras cambian los modelos de IA que lleva adentro?",
+"p.persevo":"Vida Artificial Evolutiva Persistente. Un organismo de software que vive de forma continua. Su primer individuo, Adán, está vivo 24/7 desde octubre de 2026.",
+"p.iagro":"Datos e IA para el agro: convertir los datos del campo en decisiones.",
+"p.stellar":"Laboratorio y consultora de datos e IA para empresas que construyen sobre sus datos.",
+"r.founder":"Founder","r.owner":"Founder y único dueño","visit":"Visitar sitio",
+"paper1.title":"La identidad sobrevive al cambio de modelo: continuidad en un organismo artificial persistente",
+"paper1.status":"En preparación · objetivo ALIFE 2027","paper1.abs":"¿Puede un organismo artificial seguir siendo el mismo individuo cuando se reemplaza el modelo de lenguaje con el que piensa? Describimos una prueba ciega sobre Adán, un organismo que vive de forma continua.",
+"wt":"Título provisorio","soon":"Próximamente",
+"contact.body":"La mejor forma de contactarme es LinkedIn. Estoy abierto a colaboraciones de investigación, charlas y conversaciones sobre datos y vida artificial.",
+"alive":"Adán lleva vivo","days":"días",
+"s.years":"años en datos","s.ventures":"empresas","s.alive":"organismo vivo",
+"cta.projects":"Ver proyectos","cta.papers":"Leer papers",
+"t1":"DBA e ingeniería de datos","t2":"Head of Data Platform, Rappi","t3":"Liderazgo de datos en Habi y Tul","t4":"Funda iAgro y Stellar AI Lab","t5":"Nace Adán",
+"y1":"Inicios","y3":"Después","y4":"Hoy",
+"news":"Novedades","n1":"Adán cumple su primer mes de vida continua.","n2":"Preparando el primer paper de Persevo para ALIFE 2027 en Praga.",
+"mock":"Maqueta"},
+pt:{"nav.home":"Início","nav.about":"Sobre","nav.projects":"Projetos","nav.papers":"Artigos","nav.contact":"Contato",
+"role":"Engenheiro de dados e IA · Fundador","thesis":"Os LLMs pensam. O organismo lembra.",
+"intro":"Passei mais de 15 anos construindo plataformas de dados, de administrador de banco de dados a Head of Data Platform na Rappi. Hoje construo empresas onde dados, IA e vida artificial se encontram.",
+"about.body":"Comecei como DBA na Argentina e passei a liderar plataformas de dados na Rappi, Habi e Tul. Agora pesquiso uma pergunta que surgiu desse trabalho: um software pode continuar vivendo, lembrando e evoluindo enquanto os modelos de IA dentro dele mudam?",
+"p.persevo":"Vida Artificial Evolutiva Persistente. Um organismo de software que vive continuamente. Seu primeiro indivíduo, Adán, está vivo 24/7 desde outubro de 2026.",
+"p.iagro":"Dados e IA para o agro: transformar dados do campo em decisões.",
+"p.stellar":"Laboratório e consultoria de dados e IA para empresas que constroem sobre seus dados.",
+"r.founder":"Fundador","r.owner":"Fundador e único dono","visit":"Visitar site",
+"paper1.title":"A identidade sobrevive à troca de modelo: continuidade em um organismo artificial persistente",
+"paper1.status":"Em preparação · meta ALIFE 2027","paper1.abs":"Um organismo artificial pode continuar sendo o mesmo indivíduo quando o modelo de linguagem com que pensa é substituído? Descrevemos um teste cego com Adán, um organismo que vive continuamente.",
+"wt":"Título provisório","soon":"Em breve",
+"contact.body":"A melhor forma de falar comigo é pelo LinkedIn. Estou aberto a colaborações de pesquisa, palestras e conversas sobre dados e vida artificial.",
+"alive":"Adán está vivo há","days":"dias",
+"s.years":"anos em dados","s.ventures":"empresas","s.alive":"organismo vivo",
+"cta.projects":"Ver projetos","cta.papers":"Ler artigos",
+"t1":"DBA e engenharia de dados","t2":"Head of Data Platform, Rappi","t3":"Liderança de dados na Habi e Tul","t4":"Funda iAgro e Stellar AI Lab","t5":"Nasce Adán",
+"y1":"Início","y3":"Depois","y4":"Hoje",
+"news":"Novidades","n1":"Adán completa seu primeiro mês de vida contínua.","n2":"Preparando o primeiro artigo do Persevo para o ALIFE 2027 em Praga.",
+"mock":"Protótipo"},
+ru:{"nav.home":"Главная","nav.about":"Обо мне","nav.projects":"Проекты","nav.papers":"Статьи","nav.contact":"Контакты",
+"role":"Инженер данных и ИИ · Основатель","thesis":"LLM думают. Организм помнит.",
+"intro":"Более 15 лет я строю платформы данных: от администратора баз данных до руководителя платформы данных в Rappi. Сегодня я создаю компании на стыке данных, ИИ и искусственной жизни.",
+"about.body":"Я начинал как DBA в Аргентине, затем руководил платформами данных в Rappi, Habi и Tul. Сейчас я исследую вопрос, который вырос из этой работы: может ли программа продолжать жить, помнить и эволюционировать, когда меняются модели ИИ внутри неё?",
+"p.persevo":"Постоянная эволюционная искусственная жизнь. Программный организм, который живёт непрерывно. Его первая особь, Адан, живёт 24/7 с октября 2026 года.",
+"p.iagro":"Данные и ИИ для сельского хозяйства: превращаем данные с полей в решения.",
+"p.stellar":"Лаборатория и консалтинг в области данных и ИИ для компаний, которые строят бизнес на своих данных.",
+"r.founder":"Основатель","r.owner":"Основатель и единственный владелец","visit":"Открыть сайт",
+"paper1.title":"Идентичность переживает смену модели: непрерывность в постоянном искусственном организме",
+"paper1.status":"В подготовке · цель ALIFE 2027","paper1.abs":"Может ли искусственный организм оставаться той же особью, если заменить языковую модель, которой он думает? Мы описываем слепой тест на Адане, непрерывно живущем организме.",
+"wt":"Рабочее название","soon":"Скоро",
+"contact.body":"Лучше всего связаться со мной через LinkedIn. Открыт для исследовательского сотрудничества, выступлений и разговоров о данных и искусственной жизни.",
+"alive":"Адан живёт уже","days":"дн.",
+"s.years":"лет в данных","s.ventures":"компании","s.alive":"живой организм",
+"cta.projects":"Проекты","cta.papers":"Статьи",
+"t1":"DBA и инженерия данных","t2":"Руководитель платформы данных, Rappi","t3":"Руководство данными в Habi и Tul","t4":"Основал iAgro и Stellar AI Lab","t5":"Рождение Адана",
+"y1":"Начало","y3":"Затем","y4":"Сейчас",
+"news":"Новости","n1":"Адан прожил свой первый месяц непрерывной жизни.","n2":"Готовлю первую статью Persevo для ALIFE 2027 в Праге.",
+"mock":"Макет"}};
+function setLang(l){ if(!I18N[l]) l='en';
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=I18N[l][e.dataset.i]; if(v!=null) e.textContent=v;});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+  if(window.onLang) window.onLang(l);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]'); if(b) setLang(b.dataset.lang);});
+const BORN=new Date('2026-10-18T00:00:00');
+function aliveDays(){return Math.max(0,Math.floor((Date.now()-BORN)/864e5));}
+document.addEventListener('DOMContentLoaded',()=>{let l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){} setLang(l);
+  document.querySelectorAll('.alive-n').forEach(e=>e.textContent=aliveDays());});
+const X2={
+en:{"nav.query":"Query me","pal.ph":"Type a section or command…","pal.go":"Go to","pal.lang":"Language","pal.theme":"Toggle light / dark","pal.copy":"Copy LinkedIn link","copied":"Copied","q.title":"My career is a dataset. Query it.","q.sub":"I spent years as a DBA and running data platforms, so this page answers SQL. Pick an example or write your own.","q.run":"Run","q.rows":"rows","q.tables":"Tables","q.err":"That query didn't run. Supported: SELECT columns FROM table, WHERE col = 'x' or LIKE '%x%', ORDER BY col [DESC], LIMIT n.","q.ex":"Examples","hint":"Press Ctrl K for commands","uptime":"Adán uptime","status.live":"online","about.title":"From DBA to artificial life","proj.sub":"Companies I founded and run. Each one has its own site.","pap.sub":"Research on persistent artificial life. Drafts and preprints land here first.","con.sub":"Collaborations, talks, investment or a good conversation about data and artificial life."},
+es:{"nav.query":"Consultame","pal.ph":"Escribí una sección o comando…","pal.go":"Ir a","pal.lang":"Idioma","pal.theme":"Cambiar claro / oscuro","pal.copy":"Copiar link de LinkedIn","copied":"Copiado","q.title":"Mi carrera es una base de datos. Consultala.","q.sub":"Pasé años como DBA y a cargo de plataformas de datos, así que esta página responde SQL. Elegí un ejemplo o escribí el tuyo.","q.run":"Ejecutar","q.rows":"filas","q.tables":"Tablas","q.err":"Esa consulta no corrió. Soporta: SELECT columnas FROM tabla, WHERE col = 'x' o LIKE '%x%', ORDER BY col [DESC], LIMIT n.","q.ex":"Ejemplos","hint":"Ctrl K para comandos","uptime":"Adán vivo","status.live":"en línea","about.title":"De DBA a vida artificial","proj.sub":"Empresas que fundé y dirijo. Cada una tiene su propio sitio.","pap.sub":"Investigación sobre vida artificial persistente. Los borradores y preprints aparecen primero acá.","con.sub":"Colaboraciones, charlas, inversión o una buena conversación sobre datos y vida artificial."},
+pt:{"nav.query":"Consulte-me","pal.ph":"Digite uma seção ou comando…","pal.go":"Ir para","pal.lang":"Idioma","pal.theme":"Alternar claro / escuro","pal.copy":"Copiar link do LinkedIn","copied":"Copiado","q.title":"Minha carreira é um banco de dados. Consulte.","q.sub":"Passei anos como DBA e cuidando de plataformas de dados, então esta página responde SQL. Escolha um exemplo ou escreva o seu.","q.run":"Executar","q.rows":"linhas","q.tables":"Tabelas","q.err":"Essa consulta não rodou. Suporta: SELECT colunas FROM tabela, WHERE col = 'x' ou LIKE '%x%', ORDER BY col [DESC], LIMIT n.","q.ex":"Exemplos","hint":"Ctrl K para comandos","uptime":"Adán vivo","status.live":"online","about.title":"De DBA à vida artificial","proj.sub":"Empresas que fundei e dirijo. Cada uma tem seu próprio site.","pap.sub":"Pesquisa sobre vida artificial persistente. Rascunhos e preprints aparecem aqui primeiro.","con.sub":"Colaborações, palestras, investimento ou uma boa conversa sobre dados e vida artificial."},
+ru:{"nav.query":"Запрос","pal.ph":"Введите раздел или команду…","pal.go":"Перейти","pal.lang":"Язык","pal.theme":"Светлая / тёмная тема","pal.copy":"Скопировать ссылку LinkedIn","copied":"Скопировано","q.title":"Моя карьера — это база данных. Сделайте запрос.","q.sub":"Я много лет был DBA и руководил платформами данных, поэтому эта страница понимает SQL. Выберите пример или напишите свой.","q.run":"Выполнить","q.rows":"строк","q.tables":"Таблицы","q.err":"Запрос не выполнен. Поддерживается: SELECT столбцы FROM таблица, WHERE col = 'x' или LIKE '%x%', ORDER BY col [DESC], LIMIT n.","q.ex":"Примеры","hint":"Ctrl K — команды","uptime":"Адан в сети","status.live":"онлайн","about.title":"От DBA к искусственной жизни","proj.sub":"Компании, которые я основал и которыми руковожу. У каждой свой сайт.","pap.sub":"Исследования постоянной искусственной жизни. Черновики и препринты появляются здесь первыми.","con.sub":"Сотрудничество, выступления, инвестиции или хороший разговор о данных и искусственной жизни."}};
+for(const l in X2) Object.assign(I18N[l],X2[l]);
+const VIEWS=['home','about','projects','papers','contact','query'];
+let LANG='en';
+const T=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;
+/* ---------- data ---------- */
+const DB={
+ ventures:[
+  {name:'Persevo.ai',role:'Founder & sole owner',domain:'persevo.ai',focus:'Persistent evolutionary artificial life',status:'live'},
+  {name:'iAgro',role:'Founder',domain:'iagro.global',focus:'Data and AI for agriculture',status:'active'},
+  {name:'Stellar AI Lab',role:'Founder',domain:'stellarailab.com',focus:'Data and AI lab and consultancy',status:'active'}],
+ career:[
+  {period:'early',role:'DBA / data engineer',org:'—',area:'databases'},
+  {period:'2018-2021',role:'Head of Data Platform',org:'Rappi',area:'data platform'},
+  {period:'later',role:'Data leadership',org:'Habi',area:'data platform'},
+  {period:'later',role:'Data leadership',org:'Tul',area:'data platform'},
+  {period:'now',role:'Founder',org:'iAgro / Stellar AI Lab / Persevo.ai',area:'ai, alife'}],
+ papers:[{title:'Identity survives a model swap',status:'in preparation',venue:'ALIFE 2027',year:2027}],
+ organisms:[{name:'Adán',species:'Persevo',born:'2026-10-18',uptime_days:aliveDays(),state:'alive'}]
+};
+const EX=["SELECT * FROM ventures","SELECT org, role FROM career WHERE area LIKE '%platform%'","SELECT name, uptime_days, state FROM organisms","SELECT title, venue FROM papers"];
+function runSQL(q){
+  const m=q.trim().replace(/;$/,'').match(/^select\s+(.+?)\s+from\s+(\w+)(?:\s+where\s+(\w+)\s*(=|like)\s*'([^']*)')?(?:\s+order\s+by\s+(\w+)(\s+desc|\s+asc)?)?(?:\s+limit\s+(\d+))?$/i);
+  if(!m) throw 0;
+  const [,cols,tab,wc,op,wv,ob,dir,lim]=m; const t=DB[tab.toLowerCase()]; if(!t) throw 0;
+  let rows=t.slice();
+  if(wc){ if(!(wc in t[0])) throw 0; rows=rows.filter(r=>{const v=String(r[wc]).toLowerCase(),p=wv.toLowerCase();
+      if(op.toLowerCase()==='=')return v===p; const re=new RegExp('^'+p.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'.*').replace(/_/g,'.')+'$');return re.test(v);});}
+  if(ob){ if(!(ob in t[0])) throw 0; rows.sort((a,b)=>a[ob]>b[ob]?1:a[ob]<b[ob]?-1:0); if(dir&&/desc/i.test(dir))rows.reverse();}
+  if(lim) rows=rows.slice(0,+lim);
+  const c=cols.trim()==='*'?Object.keys(t[0]):cols.split(',').map(s=>s.trim());
+  c.forEach(k=>{if(!(k in t[0]))throw 0;});
+  return {c,rows};
+}
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+function exec(){const out=document.getElementById('out');const t0=performance.now();
+  try{const {c,rows}=runSQL(document.getElementById('sql').value);
+    out.innerHTML='<div class="result"><table><thead><tr>'+c.map(k=>`<th>${esc(k)}</th>`).join('')+'</tr></thead><tbody>'+
+      rows.map(r=>'<tr>'+c.map(k=>k==='domain'?`<td><a href="https://${esc(r[k])}" target="_blank" rel="noopener">${esc(r[k])} ↗</a></td>`:`<td>${esc(r[k])}</td>`).join('')+'</tr>').join('')+
+      '</tbody></table></div><div class="meta">'+rows.length+' '+esc(T('q.rows'))+' · '+(performance.now()-t0).toFixed(1)+' ms</div>';
+  }catch(e){out.innerHTML='<div class="result"><div class="err">'+esc(T('q.err'))+'</div></div>';}}
+/* ---------- cards ---------- */
+function cards(){const html=`
+ <a class="card big" style="--c:var(--persevo)" href="https://persevo.ai" target="_blank" rel="noopener"><span class="logo">P</span>
+  <div style="display:grid;gap:6px;min-width:0"><span class="r">${esc(T('r.owner'))}</span><h3>Persevo.ai</h3><p>${esc(T('p.persevo'))}</p></div>
+  <span class="pill">${esc(T('alive'))} ${aliveDays()} ${esc(T('days'))}</span></a>
+ <a class="card" style="--c:var(--iagro)" href="https://iagro.global" target="_blank" rel="noopener"><span class="logo">iA</span><span class="r">${esc(T('r.founder'))}</span><h3>iAgro</h3><p>${esc(T('p.iagro'))}</p><span class="u">iagro.global ↗</span></a>
+ <a class="card" style="--c:var(--stellar)" href="https://stellarailab.com" target="_blank" rel="noopener"><span class="logo">S</span><span class="r">${esc(T('r.founder'))}</span><h3>Stellar AI Lab</h3><p>${esc(T('p.stellar'))}</p><span class="u">stellarailab.com ↗</span></a>
+ <a class="card" style="--c:var(--accent)" href="#papers"><span class="logo">↗</span><span class="r">${esc(T('paper1.status'))}</span><h3>${esc(T('nav.papers'))}</h3><p>${esc(T('paper1.abs'))}</p><span class="u">${esc(T('cta.papers'))}</span></a>`;
+ document.querySelectorAll('[data-cards]').forEach(e=>e.innerHTML=html);}
+/* ---------- routing ---------- */
+function show(){let v=(location.hash||'#home').slice(1);if(!VIEWS.includes(v))v='home';
+  VIEWS.forEach(n=>document.getElementById('v-'+n).hidden=n!==v);
+  document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  document.getElementById('main').scrollTop=0;}
+addEventListener('hashchange',show);
+/* ---------- palette ---------- */
+const scrim=document.getElementById('scrim'),pin=document.getElementById('palin'),plist=document.getElementById('pallist');let items=[],sel=0;
+function cmds(){return [
+  ...VIEWS.map(v=>({label:T(v==='query'?'nav.query':'nav.'+v),tag:T('pal.go'),run:()=>location.hash=v})),
+  ...['en','es','pt','ru'].map(l=>({label:{en:'English',es:'Español',pt:'Português',ru:'Русский'}[l],tag:T('pal.lang'),run:()=>setLang(l)})),
+  {label:T('pal.theme'),tag:'⌘',run:toggleTheme},
+  {label:T('pal.copy'),tag:'⌘',run:copyLI},
+  ...EX.map(q=>({label:q,tag:'SQL',run:()=>{location.hash='query';document.getElementById('sql').value=q;exec();}}))];}
+function renderPal(){const q=pin.value.toLowerCase();items=cmds().filter(c=>(c.label+' '+c.tag).toLowerCase().includes(q));sel=Math.min(sel,Math.max(0,items.length-1));
+  plist.innerHTML=items.map((c,i)=>`<li role="option" data-n="${i}" aria-selected="${i===sel}"><span>${esc(c.label)}</span><small>${esc(c.tag)}</small></li>`).join('');}
+function openPal(){scrim.hidden=false;pin.value='';pin.placeholder=T('pal.ph');sel=0;renderPal();pin.focus();}
+function closePal(){scrim.hidden=true;}
+function pick(i){const c=items[i];closePal();if(c)c.run();}
+pin.addEventListener('input',()=>{sel=0;renderPal();});
+plist.addEventListener('click',e=>{const li=e.target.closest('li');if(li)pick(+li.dataset.n);});
+scrim.addEventListener('click',e=>{if(e.target===scrim)closePal();});
+document.getElementById('openpal').addEventListener('click',openPal);
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();scrim.hidden?openPal():closePal();return;}
+  if(!scrim.hidden){if(e.key==='Escape')closePal();else if(e.key==='ArrowDown'){sel=(sel+1)%Math.max(1,items.length);renderPal();e.preventDefault();}
+    else if(e.key==='ArrowUp'){sel=(sel-1+items.length)%Math.max(1,items.length);renderPal();e.preventDefault();}else if(e.key==='Enter')pick(sel);return;}
+  const tag=document.activeElement&&document.activeElement.tagName;
+  if(tag==='TEXTAREA'){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();exec();}return;}
+  if(tag==='INPUT')return;
+  if(e.key==='/'){e.preventDefault();openPal();}
+  const n=+e.key;if(n>=1&&n<=6&&!e.ctrlKey&&!e.metaKey&&!e.altKey)location.hash=VIEWS[n-1];});
+/* ---------- misc ---------- */
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,1600);}
+function toggleTheme(){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';}
+function copyLI(){const u='https://www.linkedin.com/in/marcelomsoto/';try{navigator.clipboard.writeText(u).then(()=>toast(T('copied')),()=>toast(u));}catch(e){toast(u);}}
+document.getElementById('run').addEventListener('click',exec);
+document.getElementById('ex').innerHTML=EX.map(q=>`<button type="button">${esc(q)}</button>`).join('');
+document.getElementById('ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b){document.getElementById('sql').value=b.textContent;exec();}});
+document.getElementById('tables').innerHTML=Object.keys(DB).map(k=>`<div><code>${k}</code> (${Object.keys(DB[k][0]).join(', ')})</div>`).join('');
+window.onLang=l=>{LANG=l;cards();document.getElementById('langst').textContent=l.toUpperCase();if(document.getElementById('out').innerHTML)exec();};
+show();exec();
+</script>
+</body>
+</html>
